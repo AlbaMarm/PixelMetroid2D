@@ -17,8 +17,14 @@ public class ControlJugadorInputSystemOld : MonoBehaviour
     private void FixedUpdate()
     {
         x = Input.GetAxis("Horizontal");
-        rb.linearVelocity = new Vector2(x * velocity, rb.linearVelocityY);
+        if (rb != null)
+        {
+            rb.linearVelocity = new Vector2(x * velocity, rb.linearVelocityY);
+        } else Debug.LogError("GameObject no tiene Rigidbody2D necesario para moverlo.");
+        
+  
     }
+
 
     // Update is called once per frame
     //void Update()
