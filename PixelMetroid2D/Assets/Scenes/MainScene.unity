@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 465769112}
   - component: {fileID: 465769111}
   - component: {fileID: 465769113}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: tileset-sliced_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -546,7 +546,7 @@ GameObject:
   - component: {fileID: 751110382}
   - component: {fileID: 751110381}
   - component: {fileID: 751110383}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: tileset-sliced_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -934,6 +934,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovimientoJugador
   velocity: 3
   accionMover: {fileID: -1551163637373779639, guid: fd31877e7c8a3fa498457a5b124fe73d, type: 3}
+  accionSaltar: {fileID: 8084101485466646581, guid: fd31877e7c8a3fa498457a5b124fe73d, type: 3}
+  fuerzaImpulso: 5
+  capaSuelo:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &1359804060
 GameObject:
   m_ObjectHideFlags: 0
@@ -945,7 +950,7 @@ GameObject:
   - component: {fileID: 1359804062}
   - component: {fileID: 1359804061}
   - component: {fileID: 1359804063}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: tileset-sliced_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1084,7 +1089,7 @@ GameObject:
   - component: {fileID: 1426720315}
   - component: {fileID: 1426720314}
   - component: {fileID: 1426720316}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: tileset-sliced_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1223,7 +1228,7 @@ GameObject:
   - component: {fileID: 1838164671}
   - component: {fileID: 1838164670}
   - component: {fileID: 1838164672}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: tileset-sliced_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
