@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class MovimientoJugador : MonoBehaviour
@@ -22,11 +23,17 @@ public class MovimientoJugador : MonoBehaviour
 
     [SerializeField]
     private float longitudRaycast = 1.6f;
-    
+    private float umbrallCarrera = 0.1f;
+
+    [Header("Animations")]
+    private SpriteRenderer renderizador;
+    private Animator animador;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        renderizador = GetComponent<SpriteRenderer>();
+        animador = GetComponent<Animator>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -51,6 +58,27 @@ public class MovimientoJugador : MonoBehaviour
         if (accionSaltar.action.WasPressedThisFrame() && estaTocandoSuelo)
         {
             saltoPendiente = true;
+        }
+
+        AnimarJugador();
+
+    }
+
+    private void AnimarJugador()
+    {
+        if(animador == null) return;
+
+        if (!estaTocandoSuelo)
+        {
+            animador.Play("JugadorSaltando");
+        }
+        else if (Mathf.Abs(rb.linearVelocity.x) > umbrallCarrera)
+        {
+            animador.Play("JugadorCaminando");
+        }
+        else
+        {
+            animador.Play("JugadorParado");
         }
 
     }
@@ -100,5 +128,19 @@ public class MovimientoJugador : MonoBehaviour
 
         saltoPendiente = false;
 
+        OrientarSprite();
+
+    }
+
+    private void OrientarSprite()
+    {
+        if (renderizador == null) return;
+
+        if (rb.linearVelocity.x > 0)
+        {
+            renderizador.flipX = false;
+        } else if (rb.linearVelocity.x < 0) {
+            renderizador.flipX =true;
+        }
     }
 }
