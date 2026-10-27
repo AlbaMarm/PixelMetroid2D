@@ -9,12 +9,11 @@ public class ControlEnemigo1 : MonoBehaviour
     public float velocidad = 2f;
     private Rigidbody2D rb;
 
-    private float ultimaVelocidadX;
-
     [Header("Movimiento")]
     private Vector2 posInicial;
     public Vector2 posFinal;
 
+    private Vector2 posObjetivo;
     private bool movimientoArriba = true;
 
     [SerializeField]
@@ -31,6 +30,7 @@ public class ControlEnemigo1 : MonoBehaviour
     void Start()
     {
         posInicial = rb.position;
+        posObjetivo = posFinal;
     }
 
     private void FixedUpdate()
@@ -45,7 +45,7 @@ public class ControlEnemigo1 : MonoBehaviour
         //    posObjetivo = posInicial;
         //}
 
-        Vector2 posObjetivo = movimientoArriba ? posFinal : posInicial;
+        posObjetivo = movimientoArriba ? posFinal : posInicial;
 
         if (Vector2.Distance(rb.position, posObjetivo) <= tolerancia) 
         {
@@ -65,17 +65,15 @@ public class ControlEnemigo1 : MonoBehaviour
     private void OrientarSprite()
     {
         if (renderizador == null) return;
-        float cambioVelocidad = rb.linearVelocity.x - ultimaVelocidadX;
+        float direccionX = posObjetivo.x - rb.position.x;
 
-        if (cambioVelocidad > 0)
-        {
-            renderizador.flipX = false;
-        }
-        else if (cambioVelocidad < 0)
+        if (direccionX > 0.01f)
         {
             renderizador.flipX = true;
         }
-
-        ultimaVelocidadX = rb.linearVelocity.x;
+        else if (direccionX < -0.01f)
+        {
+            renderizador.flipX = false;
+        }
     }
 }
