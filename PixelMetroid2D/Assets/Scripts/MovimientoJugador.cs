@@ -29,6 +29,9 @@ public class MovimientoJugador : MonoBehaviour
     private SpriteRenderer renderizador;
     private Animator animador;
 
+    [Header("Reparicion")]
+    [SerializeField] private Transform spawnPoint;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -142,5 +145,19 @@ public class MovimientoJugador : MonoBehaviour
         } else if (rb.linearVelocity.x < 0) {
             renderizador.flipX =true;
         }
+    }
+
+    public void ReaparecerJugador()
+    {
+        if (spawnPoint == null)
+        {
+            Debug.Log("Asigna un SpawnPoint al objeto jugador", this);
+            enabled = false;
+            return;
+        }
+
+
+        rb.position = (Vector2)spawnPoint.position;
+        rb.linearVelocity = Vector2.zero;
     }
 }
