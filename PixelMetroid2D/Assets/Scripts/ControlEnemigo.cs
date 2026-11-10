@@ -59,7 +59,9 @@ public class ControlEnemigo : MonoBehaviour
     {
         if (!collision.gameObject.CompareTag("Player")) return;
 
-        if (collision.gameObject.TryGetComponent(out MovimientoJugador jugador))
+        if (collision.gameObject.TryGetComponent(out MovimientoJugador jugador)) { 
             jugador.ReaparecerJugador();
+            jugador.QuitarVidas();
+        }
     }
 }
