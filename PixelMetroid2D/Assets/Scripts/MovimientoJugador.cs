@@ -48,13 +48,15 @@ public class MovimientoJugador : MonoBehaviour
     [SerializeField, UnityEngine.Min(0.01f)] private float segundosInvulnerable = 1f;
 
     [Header("Tiempo")]
-    private float tiempoInicio;
-    private float tiempoReal;
     [SerializeField] private int tiempoEmpleado;
 
     [SerializeField, UnityEngine.Min(1)] private int tiempoLimiteNivel = 100;
+    private float tiempoInicio;
+    private float tiempoReal;
 
-
+    [Header("Canvas")]
+    [SerializeField] private Canvas canvasInterfaz;
+    private ControlHUD hud;
 
 
     private void Awake()
@@ -77,6 +79,8 @@ public class MovimientoJugador : MonoBehaviour
 
         tiempoInicio = Time.time;
 
+        IniciarHud();
+
     }
 
     // Update is called once per frame
@@ -91,13 +95,35 @@ public class MovimientoJugador : MonoBehaviour
         AnimarJugador();
     }
 
+    private void IniciarHud()
+    {
+        if (canvasInterfaz != null)
+        {
+            hud = canvasInterfaz.GetComponent<ControlHUD>();
+        }
+        else Debug.LogError("Asigna el objeto Canvas con el componente ControlHUD al atributo Canvas del jugador.");
+
+        if (hud != null)
+        {
+            hud.SetVidas(vidas);
+            hud.SetTime(tiempoLimiteNivel);
+            hud.SetPowerup(GameObject.FindGameObjectsWithTag("PowerUp").Length);
+        }
+        else Debug.LogError("Asigna el objeto Canvas con el componente ControlHUD al atributo Canvas del jugador.");
+    }
+
     private void ComprobarFinJuegoTiempo()
     {
         //int tiempoLimite;
 
         tiempoReal = Time.time - tiempoInicio;
         tiempoEmpleado = Mathf.FloorToInt(tiempoReal);
-        if(tiempoEmpleado >= tiempoLimiteNivel)
+        int segundosRestantes = Mathf.CeilToInt(tiempoLimiteNivel-tiempoReal);
+
+        hud.SetTime(segundosRestantes);
+        hud.SetPowerup(GameObject.FindGameObjectsWithTag("PowerUp").Length);
+
+        if (tiempoEmpleado >= tiempoLimiteNivel)
         {
             FinJuego();
             return;
@@ -232,6 +258,8 @@ public class MovimientoJugador : MonoBehaviour
 
         vulnerable = false;
         vidas--;
+
+        hud.SetVidas(vidas);
 
         if (renderizador != null)
         {

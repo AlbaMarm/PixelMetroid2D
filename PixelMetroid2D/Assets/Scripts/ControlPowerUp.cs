@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ControlPowerUp : MonoBehaviour
 {
-    [SerializeField, Range(1, 10)] private int cantidad = 2;
+    [SerializeField, Range(1, 10)] private int cantidad = 1;
 
     private void OnTriggerExit2D(Collider2D collision)
     {
