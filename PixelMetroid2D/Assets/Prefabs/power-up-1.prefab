@@ -166,3 +166,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlPowerUp
   cantidad: 2
+  recogerSonido: {fileID: 8300000, guid: dc3ba9847c62097448e2cf075d5869c7, type: 3}

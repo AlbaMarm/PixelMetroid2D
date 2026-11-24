@@ -3,6 +3,7 @@ using UnityEngine;
 public class ControlPowerUp : MonoBehaviour
 {
     [SerializeField, Range(1, 10)] private int cantidad = 1;
+    [SerializeField] private AudioClip recogerSonido;
 
     private void OnTriggerExit2D(Collider2D collision)
     {
@@ -22,7 +23,18 @@ public class ControlPowerUp : MonoBehaviour
         {
             // llamar metodo publico que sube la puntuacion
             jugador.IncrementarPuntos(cantidad);
+
+            bool esUltimo = GameObject.FindGameObjectsWithTag("PowerUp").Length == 1;
+
+            AudioSource audioJugador = jugador.GetComponent<AudioSource>();
+            if(recogerSonido!=null && audioJugador!=null) audioJugador.PlayOneShot(recogerSonido);
+
             Destroy(gameObject);
+
+            if (esUltimo)
+            {
+                jugador.Victoria();
+            }
         } else
         {
             Debug.LogError("El objeto player necesita un componente MovimientoJugador.");

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class MovimientoJugador : MonoBehaviour
@@ -58,6 +59,13 @@ public class MovimientoJugador : MonoBehaviour
     [SerializeField] private Canvas canvasInterfaz;
     private ControlHUD hud;
 
+    //24/11
+    private ControlDatosJuego controlDatosJuego;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip saltoSonido;
+    [SerializeField] private AudioClip vidasSonido;
+    private AudioSource efectoSonido;
 
     private void Awake()
     {
@@ -66,7 +74,7 @@ public class MovimientoJugador : MonoBehaviour
         animador = GetComponent<Animator>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // 10/11
     void Start()
     {
         if (renderizador != null)
@@ -79,6 +87,16 @@ public class MovimientoJugador : MonoBehaviour
 
         tiempoInicio = Time.time;
 
+        controlDatosJuego = ControlDatosJuego.Instancia;
+        if(controlDatosJuego == null)
+        {
+            Debug.LogError("Añade Datos Juego al nivel");
+        } else
+        {
+            controlDatosJuego.ReiniciarPartida();
+        }
+
+        //17/11
         IniciarHud();
 
     }
@@ -214,7 +232,10 @@ public class MovimientoJugador : MonoBehaviour
         if (saltoPendiente)
         {
             rb.AddForce(Vector2.up * fuerzaImpulso, ForceMode2D.Impulse);
+
+            if (saltoSonido != null) efectoSonido.PlayOneShot(saltoSonido);
         }
+
 
         saltoPendiente = false;
     }
@@ -259,6 +280,11 @@ public class MovimientoJugador : MonoBehaviour
         vulnerable = false;
         vidas--;
 
+        if (vidasSonido != null)
+        {
+            efectoSonido.PlayOneShot(vidasSonido);
+        }
+
         hud.SetVidas(vidas);
 
         if (renderizador != null)
@@ -288,7 +314,24 @@ public class MovimientoJugador : MonoBehaviour
 
     private void FinJuego()
     {
-        Debug.Log("JuegoFinalizado");
-        gameObject.SetActive(false);
+        if(controlDatosJuego == null)
+        {
+            Debug.LogError("Falta el objeto Control Datos Juego para poder guardar el resultado de la partida", this);
+            return;
+        }
+
+        controlDatosJuego.GuardarResultado(false, 0);
+        SceneManager.LoadScene("FinNivel");
+    }
+
+    public void Victoria()
+    {
+        puntuacion = vidas * 100 + Mathf.Max(0, tiempoLimiteNivel - tiempoEmpleado);
+        saltoPendiente = false;
+        rb.linearVelocity = Vector2.zero;
+
+        controlDatosJuego.GuardarResultado(true, puntuacion);
+        SceneManager.LoadScene("FinNivel");
+
     }
 }
