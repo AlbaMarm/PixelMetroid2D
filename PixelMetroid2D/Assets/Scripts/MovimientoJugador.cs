@@ -72,6 +72,7 @@ public class MovimientoJugador : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         renderizador = GetComponent<SpriteRenderer>();
         animador = GetComponent<Animator>();
+        efectoSonido = GetComponent<AudioSource>();
     }
 
     // 10/11
