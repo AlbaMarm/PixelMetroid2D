@@ -24,6 +24,12 @@ public class MovimientoJugador : MonoBehaviour
     private bool saltoPendiente;
     private bool estaTocandoSuelo;
 
+    [Header("Doble salto (llave)")]
+    private bool dobleSaltoActivo = false;
+    private bool saltoExtraDisponible = false;
+    private float finDobleSalto;
+    [SerializeField] private Color colorDobleSalto = Color.yellow;
+
     [SerializeField]
     private float longitudRaycast = 1.6f;
     private float umbrallCarrera = 0.1f;
@@ -45,6 +51,7 @@ public class MovimientoJugador : MonoBehaviour
 
     public Color colorOriginal = Color.white;
     private bool vulnerable = true;
+    public bool Vulnerable => vulnerable;
 
     [SerializeField, UnityEngine.Min(0.01f)] private float segundosInvulnerable = 1f;
 
@@ -159,10 +166,45 @@ public class MovimientoJugador : MonoBehaviour
 
         Debug.DrawRay(transform.position, Vector2.down * longitudRaycast, colorRayo);
 
-        if (accionSaltar.action.WasPressedThisFrame() && estaTocandoSuelo)
+        // se acaba el tiempo del doble salto
+        if (dobleSaltoActivo && Time.time >= finDobleSalto)
         {
-            saltoPendiente = true;
+            dobleSaltoActivo = false;
+            if (renderizador != null && vulnerable) renderizador.color = colorOriginal;
         }
+
+        // al tocar el suelo se recupera el salto extra
+        if (estaTocandoSuelo)
+        {
+            saltoExtraDisponible = true;
+        }
+
+        if (accionSaltar.action.WasPressedThisFrame())
+        {
+            if (estaTocandoSuelo)
+            {
+                saltoPendiente = true;
+            }
+            else if (dobleSaltoActivo && saltoExtraDisponible)
+            {
+                // segundo salto en el aire
+                saltoPendiente = true;
+                saltoExtraDisponible = false;
+            }
+        }
+    }
+    public void ActivarDobleSalto(float segundos)
+    {
+        dobleSaltoActivo = true;
+        finDobleSalto = Time.time + segundos;
+
+        if (renderizador != null) renderizador.color = colorDobleSalto;
+    }
+    public void Rebotar(float fuerza)
+    {
+        // se quita la velocidad vertical para que el rebote sea siempre igual
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        rb.AddForce(Vector2.up * fuerza, ForceMode2D.Impulse);
     }
 
     private void AnimarJugador()
@@ -232,6 +274,8 @@ public class MovimientoJugador : MonoBehaviour
         rb.linearVelocity = new Vector2(entradaX.x * velocity, rb.linearVelocity.y);
         if (saltoPendiente)
         {
+            // se quita la velocidad vertical para que el segundo salto tenga la misma altura que el primero
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
             rb.AddForce(Vector2.up * fuerzaImpulso, ForceMode2D.Impulse);
 
             if (saltoSonido != null) efectoSonido.PlayOneShot(saltoSonido);
@@ -309,7 +353,8 @@ public class MovimientoJugador : MonoBehaviour
         vulnerable = true;
         if (renderizador != null)
         {
-            renderizador.color = colorOriginal;
+            // si todavía tiene el doble salto, vuelve al color del doble salto
+            renderizador.color = dobleSaltoActivo ? colorDobleSalto : colorOriginal;
         }
     }
 
