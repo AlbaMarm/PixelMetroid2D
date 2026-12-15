@@ -6,6 +6,8 @@ public class ControlMenu : MonoBehaviour
 {
     public void Jugar()
     {
+        if (MusicaFondo.Instancia != null) MusicaFondo.Instancia.Parar();
+
         SceneManager.LoadScene("Nivel1");
     }
 
